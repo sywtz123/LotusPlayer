@@ -49,3 +49,25 @@ cp -R "$APP" "$BUILD/Payload/"
 
 echo "✅ 完成: $BUILD/LotusPlayer-unsigned.ipa"
 echo "   这是【未签名】包，不能直接安装；请用 Sideloadly / AltStore 重签后侧载。"
+
+# ---------------------------------------------------------------------------
+# 可选：生成「第三方签名工具兼容包」（爱思助手 / 爱思 IPA 签名等）。
+# 部分 Windows 重签工具要求 .app 已带 CodeSignature 结构，且对 Info.plist 中的
+# 非 ASCII 显示名解析不佳（爱思助手错误码 44/45）。这里做 ad-hoc 预签 +
+# ASCII 显示名，证书/描述文件仍为空，必须经工具用你自己的 Apple ID 重签。
+# 关闭方式：TOOL_COMPAT_IPA=0 bash install/build-unsigned-ipa.sh
+# ---------------------------------------------------------------------------
+if [ "${TOOL_COMPAT_IPA:-1}" = "1" ]; then
+  echo "→ 生成工具兼容包（ad-hoc 预签 + ASCII 显示名）"
+  TOOLDIR="$BUILD/tool-ipa"
+  rm -rf "$TOOLDIR"
+  mkdir -p "$TOOLDIR/Payload"
+  cp -R "$APP" "$TOOLDIR/Payload/"
+  TOOLAPP="$TOOLDIR/Payload/LotusPlayer.app"
+  plutil -replace CFBundleDisplayName -string "LotusPlayer" "$TOOLAPP/Info.plist"
+  plutil -replace CFBundleName -string "LotusPlayer" "$TOOLAPP/Info.plist"
+  codesign --force --sign - --timestamp=none "$TOOLAPP"
+  codesign -dv "$TOOLAPP" 2>&1 | head -8 || true
+  (cd "$TOOLDIR" && zip -qry "$BUILD/LotusPlayer-tool.ipa" Payload)
+  echo "✅ 完成: $BUILD/LotusPlayer-tool.ipa（供爱思助手等重签工具使用）"
+fi
