@@ -25,9 +25,9 @@
 ## 0. 准备清单
 
 - [ ] **免费 Apple ID + 双重认证**。建议单独注册一个「侧载专用」Apple ID，不要用主力账号。
-- [ ] 在 <https://appleid.apple.com> → 登录与安全 → **App 专用密码**，生成一个给 Sideloadly 用（比直接填账号密码更稳）。
+- [ ] 记下该 Apple ID 的**完整邮箱格式**（在 <https://appleid.apple.com> 查看登录邮箱）。手机号注册的 ID 在 Sideloadly 里必须填邮箱，填手机号会报 `Login failed: 404`。
 - [ ] **GitHub 账号**与一个仓库（私有仓库也可以；`macos-26-intel` runner 公开仓库免费，私有仓库有月度分钟额度，构建一次约 5–10 分钟）。
-- [ ] Windows 安装 [Sideloadly](https://sideloadly.io/) + **iTunes**（建议从 Apple 官网下载 Windows 版，不要用 Microsoft Store 版，避免设备驱动缺失）。
+- [ ] Windows 安装 [Sideloadly](https://sideloadly.io/) + **苹果官网桌面版 iTunes**（不要用 Microsoft Store 版，避免设备驱动缺失）；官网还要求装 **iCloud 网页版**，若报 anisette/Guru Meditation 错误，可在 Sideloadly 高级选项里切换 Anisette 本地/远程模式代替。
 - [ ] iPhone 系统 **iOS 16.0 或以上**（工程最低部署目标），原装或可传数据的 USB 线。
 - [ ] 长期自用建议再装 [AltStore](https://altstore.io/) + AltServer（自动续签，见第 4 节）。
 
@@ -77,14 +77,17 @@ git push -u origin main
 > ⚠️ 这是**未签名**包，直接双击或用普通工具安装一定失败；必须经第 3 步重签。
 > 如果你手上有 Mac，也可直接在本机跑 `bash install/build-unsigned-ipa.sh`，跳过 GitHub。
 
-## 3. 用 Sideloadly 重签并侧载
+## 3. 用 Sideloadly 重签并侧载（爱思助手卡 P12 时的首选）
 
-1. iPhone 用数据线连上 Windows，手机上点「信任此电脑」，确认 iTunes 能识别设备；关闭「查找我的 iPhone」不必要，但保持解锁状态。
-2. 打开 Sideloadly → 把 `LotusPlayer-unsigned.ipa` 拖到 IPA 栏 → 填侧载专用 Apple ID → 密码填 **App 专用密码** → 选中你的设备 → **Start**。
-3. 过程中若要求输入双重认证验证码，按提示输入。
-4. iPhone 上：**设置 → 通用 → VPN 与设备管理 → 点你的 Apple ID → 信任**。
-5. **iOS 16+ 必做**：设置 → 隐私与安全性 → **开发者模式** → 开启 → 按提示重启 → 重启后确认开启。
-6. 回到桌面打开「莲影播放器」。先点片库里 3 条内置演示源之一，验证 HLS 播放、进度、倍速、全屏是否正常。
+1. iPhone 用数据线连上 Windows，手机上点「信任此电脑」并输锁屏密码，保持解锁；Sideloadly 左上角应自动显示设备名与 UDID。
+2. 打开 Sideloadly → 把 **`LotusPlayer-unsigned.ipa`（原包，367 KB）** 拖到 IPA 栏 → Apple ID 栏填**完整邮箱**（不是手机号 `13632878028`，也不是爱思要求的 `86` 前缀）→ 点 **Start**。
+3. 弹出密码框时填 **Apple ID 账号密码**（Sideloadly 明确**不支持 App 专用密码**）。开了双重认证时，手机会弹 6 位验证码，**直接接在密码后面输入**（例如 `密码123456`），没有单独的验证码输入框。
+4. 等进度走到 `Installing: 100% Complete / Done`。Sideloadly 会在 Apple ID 设备列表里显示成一台 `MacBookPro18,1`，这是正常现象，不需要你真的有 Mac。
+5. iPhone 上：**设置 → 通用 → VPN 与设备管理 → 点你的 Apple ID → 信任**。
+6. **iOS 16+ 必做**：设置 → 隐私与安全性 → **开发者模式** → 开启 → 按提示重启 → 重启后确认开启（这个开关要在第一次成功装上签名 App 之后才会出现）。
+7. 回到桌面打开「莲影播放器」。先点片库里 3 条内置演示源之一，验证 HLS 播放、进度、倍速、全屏是否正常。
+
+> Sideloadly 常见报错：`Guru Meditation` / `Failed to obtain anisette` → 高级选项里把 **Anisette 本地/远程模式互相切换**后重启 Sideloadly；`Login failed: 404` → Apple ID 填了手机号，换成邮箱；`0xe800801c No code signature found` → Apple ID 栏留空导致跳过签名；识别不到设备 → 重装官网版 iTunes、重启 Apple Mobile Device Service、换原装线。
 
 ## 4. 7 天过期怎么办
 
