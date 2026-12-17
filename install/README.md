@@ -7,8 +7,7 @@
 > 其他场景：[`NO-XCODE-ON-WINDOWS.md`](NO-XCODE-ON-WINDOWS.md) 解释「这台 Windows 为什么装不了 Xcode」，并给出 `LotusPlayer-for-Mac.zip` 便携包与 **云端 Xcode 验证 workflow**（`install/github-actions/verify-xcode-project.yml`，用 GitHub 的 macOS runner 真实编译这份工程，无需签名）。
 
 > **结论**：这台 Windows 没有 Xcode，无法直接编译 iOS 应用，也不能凭空生成一个已签名的 IPA。
-> 可行且最短的路径是：**GitHub Actions 的 macOS 云端 runner 编译出未签名 IPA → 下载到 Windows → Sideloadly / AltStore 用你自己的免费 Apple ID 重签 → 数据线侧载到 iPhone**。
-> 可行且最短的路径是：**GitHub Actions 的 macOS 云端 runner 编译出未签名 IPA → 下载到 Windows → Sideloadly / AltStore 用你自己的免费 Apple ID 重签 → 数据线侧载到 iPhone**。
+> 可行且最短的路径是：
 > 免费账号签名有效期 **7 天**，到期需重签（AltStore 可自动续签）。这条路径只能自用，不能上架 App Store。
 
 ## 全流程一览
@@ -27,7 +26,7 @@
 
 - [ ] **免费 Apple ID + 双重认证**。建议单独注册一个「侧载专用」Apple ID，不要用主力账号。
 - [ ] 在 <https://appleid.apple.com> → 登录与安全 → **App 专用密码**，生成一个给 Sideloadly 用（比直接填账号密码更稳）。
-- [ ] **GitHub 账号**与一个仓库（私有仓库也可以；`macos-14` runner 公开仓库免费，私有仓库有月度分钟额度，构建一次约 5–10 分钟）。
+- [ ] **GitHub 账号**与一个仓库（私有仓库也可以；`macos-26-intel` runner 公开仓库免费，私有仓库有月度分钟额度，构建一次约 5–10 分钟）。
 - [ ] Windows 安装 [Sideloadly](https://sideloadly.io/) + **iTunes**（建议从 Apple 官网下载 Windows 版，不要用 Microsoft Store 版，避免设备驱动缺失）。
 - [ ] iPhone 系统 **iOS 16.0 或以上**（工程最低部署目标），原装或可传数据的 USB 线。
 - [ ] 长期自用建议再装 [AltStore](https://altstore.io/) + AltServer（自动续签，见第 4 节）。
@@ -68,6 +67,12 @@ git push -u origin main
 4. 上传 artifact `LotusPlayer-unsigned-ipa`（保留 14 天）
 
 构建成功后在 Actions 运行页底部下载 artifact，解压得到 **`LotusPlayer-unsigned.ipa`**。
+
+> ✅ **本环境已代跑通**：GitHub 账号 `sywtz123/LotusPlayer` 已完成授权（含 `workflow` scope），
+> Run [50012153452](https://github.com/sywtz123/LotusPlayer/actions/runs/50012153452) 于 macOS 26.7.3 / Xcode 26.6 上构建成功，
+> 产物已下载到 `build/LotusPlayer-unsigned.ipa`（约 367 KB，未签名，Bundle ID `com.sywtz123.lotusplayer`，最低 iOS 16.0）。
+> 以后要重跑（例如换了 Bundle ID）：`bash install/run-cloud-ipa.sh [你的BundleID]`，会自动触发、等待并下载 IPA。
+> 若 `configure.py` 在本地没执行过也没关系——workflow 会在云端 runner 内用 `bundle_id` 替换占位 ID，本地工程保持占位值即可。
 
 > ⚠️ 这是**未签名**包，直接双击或用普通工具安装一定失败；必须经第 3 步重签。
 > 如果你手上有 Mac，也可直接在本机跑 `bash install/build-unsigned-ipa.sh`，跳过 GitHub。
@@ -118,6 +123,6 @@ App **没有内置任何电视频道**（见 `../docs/playlist-import-guide.md`�
 
 ## 8. 本环境无法代做的部分
 
-- 在这台 Windows 上编译、签名、生成可直接安装的 IPA。
-- 代你登录 Apple ID、生成 App 专用密码、在 GitHub 上点 Run workflow、在 iPhone 上点信任。
+- 在这台 Windows 上编译、签名，或生成可直接安装的**已签名** IPA（云端 Xcode 编译与未签名 IPA 已由本环境代跑通）。
+- 代你登录 Apple ID、生成 App 专用密码、在 Sideloadly 点 Start、在 iPhone 上点信任证书与开启开发者模式。
 - 提供任何视频内容的版权或转播授权；播放列表由你自己导入。
