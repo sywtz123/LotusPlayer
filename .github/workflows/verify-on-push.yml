@@ -1,0 +1,137 @@
+name: verify-on-push
+
+# 用 GitHub 的 macOS runner 上的【真实 Xcode】编译本工程，并把结果写回仓库。
+# 触发：推送到 main（报告回写带 [skip ci]，不会循环触发）；也可在 Actions 手动运行。
+# 报告产物：build/cloud-verify-report.md（可用 GitHub MCP 直接读取）+ artifact xcode-verify-logs。
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'build/cloud-verify-report.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-xcode-verify
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare
+        run: |
+          mkdir -p build
+          XCODE=$(ls -1d /Applications/Xcode*.app 2>/dev/null | tail -1)
+          echo "Xcode app: $XCODE"
+          sudo xcode-select -s "$XCODE"
+          {
+            echo "runner: macos-14 / $(sw_vers -productVersion)"
+            xcodebuild -version
+            xcodebuild -showsdks
+          } > build/xcode-version.log 2>&1
+          cat build/xcode-version.log
+          python3 install/generate_app_icon.py
+
+      - name: Inspect project (targets and schemes)
+        run: |
+          set -o pipefail
+          xcodebuild -list -project ios/LotusPlayer.xcodeproj 2>&1 | tee build/xcode-list.log
+
+      - name: Validate pbxproj syntax and references
+        run: |
+          set -o pipefail
+          python3 install/generate_xcodeproj.py --check 2>&1 | tee build/pbxproj-check.log
+
+      - name: Choose simulator
+        run: |
+          xcrun simctl list devices available > build/simulators.txt 2>&1 || true
+          python3 - <<'PY' > build/simulator.txt
+          import json, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          names = sorted({x["name"] for v in d["devices"].values() for x in v
+                          if x.get("isAvailable") and x["name"].startswith("iPhone")})
+          print(names[-1] if names else "iPhone 15")
+          PY
+          echo "模拟器: $(cat build/simulator.txt)"
+
+      - name: Build for iOS Simulator (no signing)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/LotusPlayer.xcodeproj -scheme LotusPlayer \
+            -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO clean build 2>&1 | tee build/xcodebuild-build.log
+
+      - name: Unit tests
+        if: success()
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          SIM=$(cat build/simulator.txt)
+          xcodebuild -project ios/LotusPlayer.xcodeproj -scheme LotusPlayer \
+            -configuration Debug -sdk iphonesimulator \
+            -destination "platform=iOS Simulator,name=$SIM" \
+            CODE_SIGNING_ALLOWED=NO test 2>&1 | tee build/xcodebuild-test.log
+
+      - name: Write report
+        if: always()
+        run: |
+          {
+            echo "# 云端 Xcode 验证报告"
+            echo ""
+            echo "- 仓库: $GITHUB_REPOSITORY"
+            echo "- 提交: $GITHUB_SHA"
+            echo "- 运行: $GITHUB_RUN_ID / $GITHUB_RUN_ATTEMPT"
+            echo "- 时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- **任务结果: ${{ job.status }}**"
+            echo ""
+            for f in build/xcode-version.log build/xcode-list.log build/pbxproj-check.log; do
+              if [ -f "$f" ]; then
+                echo "## $f"
+                echo '```'
+                tail -60 "$f"
+                echo '```'
+                echo ""
+              fi
+            done
+            for f in build/xcodebuild-build.log build/xcodebuild-test.log; do
+              if [ -f "$f" ]; then
+                echo "## $f（末尾 120 行）"
+                echo "- 错误行: $(grep -ci 'error:' "$f" || true) | 警告行: $(grep -ci 'warning:' "$f" || true)"
+                echo '```'
+                tail -120 "$f"
+                echo '```'
+                echo ""
+              fi
+            done
+          } > build/cloud-verify-report.md
+          echo "报告行数: $(wc -l < build/cloud-verify-report.md)"
+
+      - name: Push report back to repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B main
+          git add -f build/cloud-verify-report.md
+          if git diff --cached --quiet; then
+            echo "报告无变化"
+          else
+            git commit -m "chore: cloud Xcode verify report [skip ci]"
+            git push origin HEAD:main || echo "报告回写失败（不影响编译结果，日志见 artifact）"
+          fi
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcode-verify-logs
+          path: build/
+          if-no-files-found: warn
