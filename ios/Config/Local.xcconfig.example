@@ -1,0 +1,18 @@
+// 可选：把本文件复制为同目录下的 Local.xcconfig（已被 .gitignore 忽略），
+// 然后在 Xcode → PROJECT LotusPlayer → Info → Configurations 中，
+// 把 Debug / Release 的 Based on Configuration File 指向它。
+// 工程默认不引用任何 xcconfig，避免出现「缺失文件」警告。
+
+// —— 自动签名（推荐）——
+DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_STYLE = Automatic
+// PRODUCT_BUNDLE_IDENTIFIER = com.zhangsan.lotusplayer
+
+// —— 手动签名：注释掉上面两行，按需启用下面三行 ——
+// CODE_SIGN_STYLE = Manual
+// CODE_SIGN_IDENTITY = iPhone Distribution
+// PROVISIONING_PROFILE_SPECIFIER = My Ad Hoc Profile
+
+// 其他常用项（可选）
+// IPHONEOS_DEPLOYMENT_TARGET = 16.0
+// SWIFT_VERSION = 5.9

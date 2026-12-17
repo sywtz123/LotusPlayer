@@ -1,0 +1,23 @@
+fastlane_version "2.219.0"
+
+# 工程文件随仓库交付（ios/LotusPlayer.xcodeproj），无需在 CI 上生成。
+# 约定：fastlane 在 ci/ 目录下执行（ci.yml 使用 working-directory: ci）。
+PROJECT = File.expand_path("../ios/LotusPlayer.xcodeproj", Dir.pwd)
+
+platform :ios do
+  lane :ios_test do
+    scan(scheme: ENV["IOS_SCHEME"], project: PROJECT)
+  end
+
+  lane :ios_beta do
+    match(type: "appstore", readonly: true)
+    gym(scheme: ENV["IOS_SCHEME"], project: PROJECT, export_method: "app-store")
+    upload_to_testflight(skip_waiting_for_build_processing: true)
+  end
+
+  lane :ios_release do
+    match(type: "appstore", readonly: true)
+    gym(scheme: ENV["IOS_SCHEME"], project: PROJECT, export_method: "app-store")
+    deliver(submit_for_review: true, force: true)
+  end
+end

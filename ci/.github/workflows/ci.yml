@@ -1,0 +1,25 @@
+name: mobile-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+      - name: Verify Xcode project
+        run: xcodebuild -list -project ios/LotusPlayer.xcodeproj
+      - name: Fastlane Beta
+        working-directory: ci
+        env:
+          FASTLANE_APPLE_ID: ${{ secrets.FASTLANE_APPLE_ID }}
+          FASTLANE_PASSWORD: ${{ secrets.FASTLANE_PASSWORD }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          IOS_SCHEME: ${{ secrets.IOS_SCHEME }}
+        run: bundle exec fastlane ios_beta

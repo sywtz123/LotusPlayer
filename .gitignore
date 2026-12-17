@@ -1,0 +1,29 @@
+# Xcode 用户数据（工程文件 .xcodeproj 本身需纳入版本管理，勿忽略）
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+DerivedData/
+build/
+*.xcarchive
+*.ipa
+
+# 本地签名配置（含 Team ID / 证书信息，不提交）
+ios/Config/Local.xcconfig
+.env.signing
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# 证书与凭据（绝不提交）
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+fastlane/report.xml
+.env
+.env.*
+
+# Python 缓存
+__pycache__/
+*.pyc
