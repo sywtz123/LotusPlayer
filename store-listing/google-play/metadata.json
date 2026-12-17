@@ -1,0 +1,15 @@
+{
+  "title": "莲影播放器 – 轻量的可配置视频源播放器",
+  "short_description": "轻量的可配置视频源播放器",
+  "full_description": "莲影播放器（LotusPlayer）轻量的可配置视频源播放器，面向娱乐场景，帮助你更高效地完成日常任务。\n\n【核心功能】\n· 围绕「视频播放」打造，操作直观\n· 支持离线使用，数据本地优先，隐私可控\n· 清爽界面与稳定性能，适配主流机型\n\n【关键词】视频播放, 播放列表, m3u8, HLS, 网络视频\n\n欢迎使用 莲影播放器，如有建议可通过应用内反馈告诉我们。",
+  "category": "娱乐",
+  "tags": [
+    "视频播放",
+    "播放列表",
+    "m3u8",
+    "HLS",
+    "网络视频"
+  ],
+  "contact_email": "{{support_email}}",
+  "privacy_policy": "{{privacy_policy_url}}"
+}

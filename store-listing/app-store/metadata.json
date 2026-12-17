@@ -1,0 +1,22 @@
+{
+  "app_name": "莲影播放器",
+  "subtitle": "自定义视频源与播放列表",
+  "keywords": "视频播放,播放列表,m3u8,HLS,网络视频,本地视频,倍速,投屏",
+  "category": {
+    "primary": "娱乐",
+    "secondary": "工具"
+  },
+  "bundle_id_placeholder": "com.example.lotusplayer",
+  "version": "1.0.0",
+  "build": "1",
+  "locales": ["zh-Hans", "en"],
+  "age_rating": "4+（无不良内容；App 本身不含视频内容，内容分级按实际内置演示源复核）",
+  "price": "免费",
+  "description_file": "description.txt",
+  "whats_new": "首次发布：可配置播放列表、HLS/常见格式播放、完整播放控制、播放历史与中英文界面。",
+  "privacy_url": "https://example.com/privacy",
+  "support_url": "https://example.com/support",
+  "review_contact_placeholder": "待补充：审核联系人姓名 / 电话 / 邮箱",
+  "demo_account": "无需账号",
+  "notes": "privacy_url / support_url / bundle_id / 审核联系人为占位，提交前必须替换为真实可访问信息；内置演示源为公开示例流，需复核可用性与授权。"
+}
