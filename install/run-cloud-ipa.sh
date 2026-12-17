@@ -53,6 +53,8 @@ echo "=== 4. 等待构建完成 ==="
 
 echo "=== 5. 下载 IPA ==="
 mkdir -p build
+# gh run download 解压时遇到同名文件会报 "file exists"，先清掉旧产物
+rm -f build/LotusPlayer-unsigned.ipa build/LotusPlayer-tool.ipa
 "$GH" run download "$RUN_ID" --repo "$NWO" --name LotusPlayer-unsigned-ipa --dir build/ || {
   echo "❌ artifact 下载失败，失败步骤日志："
   "$GH" run view "$RUN_ID" --repo "$NWO" --log-failed 2>&1 | tail -80 || true
