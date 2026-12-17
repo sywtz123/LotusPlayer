@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +32,7 @@ jobs:
           echo "Xcode app: $XCODE"
           sudo xcode-select -s "$XCODE"
           {
-            echo "runner: macos-15 / $(sw_vers -productVersion)"
+            echo "runner: macos-26-intel / $(sw_vers -productVersion)"
             xcodebuild -version
             xcodebuild -showsdks
           } > build/xcode-version.log 2>&1
