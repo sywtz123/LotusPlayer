@@ -116,6 +116,11 @@ App **没有内置任何电视频道**（见 `../docs/playlist-import-guide.md`�
 | 上传后 artifact 为空 | `build/LotusPlayer-unsigned.ipa` 未生成 | 看构建日志的 `xcodebuild archive` 报错，通常是 scheme 或路径问题 |
 | 后台 / 锁屏播放不生效 | 免费账号 profile 不含后台音频 entitlement | 侧载固有限制，前台播放不受影响 |
 | 导入后播放失败 | token 过期、地址失效或网络不通 | 换有效地址；`Info.plist` 已允许 http 源 |
+| 爱思助手「签名失败，错误码 44 / 45」 | 官方说明是 IPA 包架构问题或包内含非法字符（中文字符）；手工 `zip` 打包带 0 字节目录项、无 `_CodeSignature`、非 ASCII 显示名都可能触发 | **改用 `build/LotusPlayer-tool.ipa`**：ad-hoc 预签（含 `LC_CODE_SIGNATURE`/`CodeResources`）、`CFBundleDisplayName` 改 ASCII、版本号规范化为 1.0.0、打包用 `zip -D` 去掉目录项；仍无证书/描述文件，需爱思用自己 Apple ID 重签 |
+| 爱思助手「证书申请失败 / get XcodeToken / 401 / 434 / get teams err」 | Apple ID 账号密码、双重认证、anisette 会话或代理问题 | 用该 Apple ID 在苹果官网账户页/iCloud 登录一次；删除 `C:\ProgramData\i4\i4tools\ipasign` 下的 `adi` 与 `cnf` 文件夹；**关闭电脑的系统代理/代理软件**；iTunes 更新到最新版；手机号作 ID 时前面加 `86` |
+| 爱思助手「get anisettedata failed / 启动证书申请进程失败」 | 公司/校园网、杀毒软件拦截证书申请进程 | 换家庭网络或手机热点；退出杀软后重启电脑重试 |
+| 爱思助手「签名数量已达上限」 | 每个 Apple ID 7 天内最多签 10 个安装包 | 换 Apple ID 或 7 天后再试 |
+| 爱思签名成功但装不上 | 签名时绑定的设备标识与当前设备不一致 | 签名时选当前 iPhone 的 UDID；签名完需「打开已签名 IPA 位置」→ 双击用爱思安装 |
 
 ## 7. 与「上架 App Store」的关系
 
