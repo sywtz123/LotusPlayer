@@ -66,8 +66,10 @@ if [ "${TOOL_COMPAT_IPA:-1}" = "1" ]; then
   TOOLAPP="$TOOLDIR/Payload/LotusPlayer.app"
   plutil -replace CFBundleDisplayName -string "LotusPlayer" "$TOOLAPP/Info.plist"
   plutil -replace CFBundleName -string "LotusPlayer" "$TOOLAPP/Info.plist"
+  plutil -replace CFBundleVersion -string "1.0.0" "$TOOLAPP/Info.plist"
   codesign --force --sign - --timestamp=none "$TOOLAPP"
   codesign -dv "$TOOLAPP" 2>&1 | head -8 || true
-  (cd "$TOOLDIR" && zip -qry "$BUILD/LotusPlayer-tool.ipa" Payload)
+  # -D: 不写入 0 字节目录条目，部分 Windows 重签工具解包时会因此报错（爱思错误码 44）
+  (cd "$TOOLDIR" && zip -qry -D "$BUILD/LotusPlayer-tool.ipa" Payload)
   echo "✅ 完成: $BUILD/LotusPlayer-tool.ipa（供爱思助手等重签工具使用）"
 fi
