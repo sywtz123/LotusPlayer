@@ -1,0 +1,44 @@
+name: build-unsigned-ipa
+
+# 在 macOS 云端 runner 上生成未签名 IPA，供 Windows 侧载工具重签。
+# 用法：把本文件复制到仓库根 .github/workflows/ 后，Actions → Run workflow 填写唯一 Bundle ID。
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: '唯一 Bundle ID，例如 com.zhangsan.lotusplayer（与本地 configure.py 一致）'
+        required: true
+        type: string
+
+# 仅手动触发：push 事件没有 inputs，无法提供唯一 Bundle ID。
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          XCODE=$(ls -1d /Applications/Xcode*.app 2>/dev/null | tail -1)
+          sudo xcode-select -s "$XCODE"
+          python3 install/generate_app_icon.py
+
+      # 仓库已附带 .xcodeproj；build-unsigned-ipa.sh 仅在工程缺失时按需安装 XcodeGen
+
+      - name: Configure unique bundle id
+        env:
+          BUNDLE_ID: ${{ inputs.bundle_id }}
+        run: python3 install/configure.py "$BUNDLE_ID"
+
+      - name: Build unsigned IPA
+        run: bash install/build-unsigned-ipa.sh
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LotusPlayer-unsigned-ipa
+          path: build/LotusPlayer-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

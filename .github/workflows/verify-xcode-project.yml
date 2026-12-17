@@ -1,0 +1,87 @@
+name: verify-xcode-project
+
+# 没有 Mac 时，用 GitHub 的 macOS runner 上的【真实 Xcode】打开/编译这份工程。
+# 无需任何签名配置（模拟器构建 CODE_SIGNING_ALLOWED=NO）。
+# 用法：把本文件复制到仓库根 .github/workflows/ 后，Actions → verify-xcode-project → Run workflow。
+on:
+  workflow_dispatch:
+    inputs:
+      run_build:
+        description: '是否执行模拟器构建与单元测试'
+        required: false
+        default: true
+        type: boolean
+      simulator:
+        description: '单元测试使用的模拟器名称'
+        required: false
+        default: 'iPhone 15'
+        type: string
+
+jobs:
+  verify:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode and show version
+        run: |
+          XCODE=$(ls -1d /Applications/Xcode*.app 2>/dev/null | tail -1)
+          echo "Xcode app: $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          xcodebuild -showsdks
+          python3 install/generate_app_icon.py
+
+      - name: Inspect project (Xcode 打开工程后看到的 target / scheme)
+        run: xcodebuild -list -project ios/LotusPlayer.xcodeproj
+
+      - name: Validate pbxproj syntax and references
+        run: python3 install/generate_xcodeproj.py --check
+
+      - name: Available simulators
+        if: ${{ inputs.run_build }}
+        run: |
+          mkdir -p build
+          xcrun simctl list devices available > build/simulators.txt 2>&1 || true
+          head -40 build/simulators.txt
+          # runner 预装模拟器版本不固定，自动挑一个可用的 iPhone 兜底
+          python3 - <<'PY' > build/simulator.txt
+          import json, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          names = sorted({x["name"] for v in d["devices"].values() for x in v
+                          if x.get("isAvailable") and x["name"].startswith("iPhone")})
+          print(names[-1] if names else "iPhone 15")
+          PY
+          echo "可用模拟器: $(cat build/simulator.txt)"
+
+      - name: Simulator build (no signing)
+        if: ${{ inputs.run_build }}
+        run: |
+          mkdir -p build
+          xcodebuild -project ios/LotusPlayer.xcodeproj -scheme LotusPlayer \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            clean build 2>&1 | tee build/xcodebuild-build.log
+
+      - name: Unit tests
+        if: ${{ inputs.run_build }}
+        run: |
+          SIM="${{ inputs.simulator }}"
+          xcrun simctl list devices available | grep -F "$SIM" >/dev/null 2>&1 || SIM=$(cat build/simulator.txt)
+          echo "单元测试模拟器: $SIM"
+          xcodebuild -project ios/LotusPlayer.xcodeproj -scheme LotusPlayer \
+            -configuration Debug -destination "platform=iOS Simulator,name=$SIM" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            test 2>&1 | tee build/xcodebuild-test.log
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcode-verify-logs
+          path: build/*.log
+          if-no-files-found: warn
+          retention-days: 14
