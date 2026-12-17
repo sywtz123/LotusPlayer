@@ -1,0 +1,528 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4DF71F73191F2EE6A710B669 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBA5BDB15585432453802FCF; };
+		AC2F23F3D13C37609FA9F56C /* PlayerError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F88EA637A588D8C57F08CD; };
+		4D31D12E0ED08CDE739B851E /* VideoSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F35004CC8A0658311F26D9; };
+		808281442295EBA1C19C5B36 /* PlayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1D891B973902619341317C; };
+		F4E7056307205850B677B325 /* BundleSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24DA92927D81871CBA7649EA; };
+		76693F863EB7A218A9E04E85 /* FileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E4B5AFD49295125E68DA8ED; };
+		6AC5F73EEA1831A7626B678D /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64CBE3884E625E60FAC2683; };
+		2A2CF71929BF903E16C492C8 /* M3UParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03411870D1898AAD919A4BB7; };
+		E58BA216BC4B16ACA649AC25 /* PlaylistStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E42E51B26C5223A96CA84D0; };
+		8A5DF1F99A40B54EACA004A7 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 707F53D0D61DB371EC6F1A49; };
+		2E5C999B0C350FDE2522FB81 /* AddSourceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848248702861A9C5D7EF2B07; };
+		E1EBC6CAD36455FBCDA0BEF5 /* PlayerBridges.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8E03204BD408FB57EDDDEA; };
+		FD859381AA61906C59035B78 /* StateViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DAEA60EE686C6C598FD607; };
+		13D2298984B1F23B8E0A37C7 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EB514612EB55E476C08A540; };
+		DD81FD33D0A51366BE052028 /* ImportPlaylistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57974DD6A8B37382BF6C595F; };
+		C005C9A937DC151A26F2E8A8 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A8439743DBBC5388053363; };
+		84FD684066DFBB4E776E0E39 /* PlayerControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C16C682824657CB4A90171F; };
+		D6654A6B3FB530361E06467A /* PlayerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07FBE891BF8922883576A966; };
+		4196C725813F836CD4A42CC4 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53CA0BA042AEB898BDB20731; };
+		00759A1C760F55C164917F40 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE2C04DBDC8BF14D64EFBAC; };
+		15CB31D17393C25902373237 /* ParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19147699681F338C87C947A6; };
+		24863B040FD051BAE63DFD33 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8F2BFBA467682B459E50A0B9; };
+		9DDC043684D54BDB5F365598 /* SamplePlaylist.m3u in Resources */ = {isa = PBXBuildFile; fileRef = 6AC044DC87BFDFDAC13C18B9; };
+		5055168276B7FC27757F6723 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C212F0B1233312CB413423DE; };
+		A80281EE90C25F88CF3A468F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8D4C3715DD93711DE2A4D9C6; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3C20A2245BCC2955FD09F502 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 65F3803D02C39C01C1FCC4FF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E7DC5448DECA072B2489E435;
+			remoteInfo = LotusPlayer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		EBA5BDB15585432453802FCF /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		08F88EA637A588D8C57F08CD /* PlayerError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerError.swift; sourceTree = "<group>"; };
+		52F35004CC8A0658311F26D9 /* VideoSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSource.swift; sourceTree = "<group>"; };
+		CA1D891B973902619341317C /* PlayerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEngine.swift; sourceTree = "<group>"; };
+		24DA92927D81871CBA7649EA /* BundleSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleSources.swift; sourceTree = "<group>"; };
+		7E4B5AFD49295125E68DA8ED /* FileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileStore.swift; sourceTree = "<group>"; };
+		F64CBE3884E625E60FAC2683 /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
+		03411870D1898AAD919A4BB7 /* M3UParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = M3UParser.swift; sourceTree = "<group>"; };
+		7E42E51B26C5223A96CA84D0 /* PlaylistStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistStore.swift; sourceTree = "<group>"; };
+		707F53D0D61DB371EC6F1A49 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		848248702861A9C5D7EF2B07 /* AddSourceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSourceView.swift; sourceTree = "<group>"; };
+		FC8E03204BD408FB57EDDDEA /* PlayerBridges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerBridges.swift; sourceTree = "<group>"; };
+		F1DAEA60EE686C6C598FD607 /* StateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateViews.swift; sourceTree = "<group>"; };
+		7EB514612EB55E476C08A540 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		57974DD6A8B37382BF6C595F /* ImportPlaylistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportPlaylistView.swift; sourceTree = "<group>"; };
+		83A8439743DBBC5388053363 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		2C16C682824657CB4A90171F /* PlayerControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControlsView.swift; sourceTree = "<group>"; };
+		07FBE891BF8922883576A966 /* PlayerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerScreen.swift; sourceTree = "<group>"; };
+		53CA0BA042AEB898BDB20731 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		ACE2C04DBDC8BF14D64EFBAC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		19147699681F338C87C947A6 /* ParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParserTests.swift; sourceTree = "<group>"; };
+		8F2BFBA467682B459E50A0B9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		6AC044DC87BFDFDAC13C18B9 /* SamplePlaylist.m3u */ = {isa = PBXFileReference; lastKnownFileType = text; path = SamplePlaylist.m3u; sourceTree = "<group>"; };
+		EB8107DC432A9B71F87FC50E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C212F0B1233312CB413423DE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C9332453EF9A5F15BC794A8A /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh-Hans; path = zh-Hans.lproj/Localizable.strings; sourceTree = "<group>"; };
+		0F5541F54EBAD221DCB467B5 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		EB9B459948F316B3CC71F8FE /* LotusPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LotusPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		02C8A4A2BCD122F88CDE7CC7 /* LotusPlayerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LotusPlayerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		510DDD68D31DABCCD4923DB6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C698A7843CB28304433D03C8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7F7404C4DB273ADFB55AF84E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				08F88EA637A588D8C57F08CD /* PlayerError.swift */,
+				52F35004CC8A0658311F26D9 /* VideoSource.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		556738AE9EC1F6A240A6128A /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				CA1D891B973902619341317C /* PlayerEngine.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		CD188CDF7CC7426A5FC5CE70 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				24DA92927D81871CBA7649EA /* BundleSources.swift */,
+				7E4B5AFD49295125E68DA8ED /* FileStore.swift */,
+				F64CBE3884E625E60FAC2683 /* HistoryStore.swift */,
+				03411870D1898AAD919A4BB7 /* M3UParser.swift */,
+				7E42E51B26C5223A96CA84D0 /* PlaylistStore.swift */,
+				707F53D0D61DB371EC6F1A49 /* Preferences.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		7E27F97E84A79C5657205FD5 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				FC8E03204BD408FB57EDDDEA /* PlayerBridges.swift */,
+				F1DAEA60EE686C6C598FD607 /* StateViews.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		0321935796CAFD00954F41BC /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				7E27F97E84A79C5657205FD5 /* Components */,
+				848248702861A9C5D7EF2B07 /* AddSourceView.swift */,
+				7EB514612EB55E476C08A540 /* HistoryView.swift */,
+				57974DD6A8B37382BF6C595F /* ImportPlaylistView.swift */,
+				83A8439743DBBC5388053363 /* LibraryView.swift */,
+				2C16C682824657CB4A90171F /* PlayerControlsView.swift */,
+				07FBE891BF8922883576A966 /* PlayerScreen.swift */,
+				53CA0BA042AEB898BDB20731 /* RootView.swift */,
+				ACE2C04DBDC8BF14D64EFBAC /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		62504116368D8969ABEE3CD9 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				7F7404C4DB273ADFB55AF84E /* Models */,
+				556738AE9EC1F6A240A6128A /* Player */,
+				CD188CDF7CC7426A5FC5CE70 /* Services */,
+				0321935796CAFD00954F41BC /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		2CD891FC3BB1A4FCC1D54AE1 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				19147699681F338C87C947A6 /* ParserTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		B876A0991535307011513197 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8F2BFBA467682B459E50A0B9 /* PrivacyInfo.xcprivacy */,
+				6AC044DC87BFDFDAC13C18B9 /* SamplePlaylist.m3u */,
+				C212F0B1233312CB413423DE /* Assets.xcassets */,
+				8D4C3715DD93711DE2A4D9C6 /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E2DFD851AB6E8B7D9C083C4C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EB9B459948F316B3CC71F8FE /* LotusPlayer.app */,
+				02C8A4A2BCD122F88CDE7CC7 /* LotusPlayerTests.xctest */,
+			);
+			sourceTree = "<group>";
+		};
+		E8350B90A7A79275E7331DA9 /* main */ = {
+			isa = PBXGroup;
+			children = (
+				EBA5BDB15585432453802FCF /* App.swift */,
+				62504116368D8969ABEE3CD9 /* Sources */,
+				B876A0991535307011513197 /* Resources */,
+				2CD891FC3BB1A4FCC1D54AE1 /* Tests */,
+				EB8107DC432A9B71F87FC50E /* Info.plist */,
+				E2DFD851AB6E8B7D9C083C4C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E7DC5448DECA072B2489E435 /* LotusPlayer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 365670913A32430B32B9C0D8;
+			buildPhases = (
+				D6FBBA1CE88E66DCE4B3B662 /* Sources */,
+				510DDD68D31DABCCD4923DB6 /* Frameworks */,
+				1AC932AA0A51459BAAF8D1B1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LotusPlayer;
+			productName = LotusPlayer;
+			productReference = EB9B459948F316B3CC71F8FE;
+			productType = "com.apple.product-type.application";
+		};
+		58D2C5F5DD0C351EAA54BF06 /* LotusPlayerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6F85A88E26DE355E786B560;
+			buildPhases = (
+				4FAC2EF6E4B50A0F9972C5B8 /* Sources */,
+				C698A7843CB28304433D03C8 /* Frameworks */,
+				6B2CA6830389064046E0ACD7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				31EF6EC676B40D23C1329CA7 /* PBXTargetDependency */,
+			);
+			name = LotusPlayerTests;
+			productName = LotusPlayerTests;
+			productReference = 02C8A4A2BCD122F88CDE7CC7;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		65F3803D02C39C01C1FCC4FF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E7DC5448DECA072B2489E435 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					58D2C5F5DD0C351EAA54BF06 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = E7DC5448DECA072B2489E435;
+					};
+				};
+			};
+			buildConfigurationList = A6987E111BAEC5540CE64EEA;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+			en,
+			Base,
+			"zh-Hans",
+		);
+			mainGroup = E8350B90A7A79275E7331DA9;
+			productRefGroup = E2DFD851AB6E8B7D9C083C4C;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+			E7DC5448DECA072B2489E435 /* LotusPlayer */,
+			58D2C5F5DD0C351EAA54BF06 /* LotusPlayerTests */,
+		);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1AC932AA0A51459BAAF8D1B1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24863B040FD051BAE63DFD33,
+				9DDC043684D54BDB5F365598,
+				5055168276B7FC27757F6723,
+				A80281EE90C25F88CF3A468F,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6B2CA6830389064046E0ACD7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D6FBBA1CE88E66DCE4B3B662 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4DF71F73191F2EE6A710B669 /* App.swift in Sources */,
+				AC2F23F3D13C37609FA9F56C /* PlayerError.swift in Sources */,
+				4D31D12E0ED08CDE739B851E /* VideoSource.swift in Sources */,
+				808281442295EBA1C19C5B36 /* PlayerEngine.swift in Sources */,
+				F4E7056307205850B677B325 /* BundleSources.swift in Sources */,
+				76693F863EB7A218A9E04E85 /* FileStore.swift in Sources */,
+				6AC5F73EEA1831A7626B678D /* HistoryStore.swift in Sources */,
+				2A2CF71929BF903E16C492C8 /* M3UParser.swift in Sources */,
+				E58BA216BC4B16ACA649AC25 /* PlaylistStore.swift in Sources */,
+				8A5DF1F99A40B54EACA004A7 /* Preferences.swift in Sources */,
+				2E5C999B0C350FDE2522FB81 /* AddSourceView.swift in Sources */,
+				E1EBC6CAD36455FBCDA0BEF5 /* PlayerBridges.swift in Sources */,
+				FD859381AA61906C59035B78 /* StateViews.swift in Sources */,
+				13D2298984B1F23B8E0A37C7 /* HistoryView.swift in Sources */,
+				DD81FD33D0A51366BE052028 /* ImportPlaylistView.swift in Sources */,
+				C005C9A937DC151A26F2E8A8 /* LibraryView.swift in Sources */,
+				84FD684066DFBB4E776E0E39 /* PlayerControlsView.swift in Sources */,
+				D6654A6B3FB530361E06467A /* PlayerScreen.swift in Sources */,
+				4196C725813F836CD4A42CC4 /* RootView.swift in Sources */,
+				00759A1C760F55C164917F40 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4FAC2EF6E4B50A0F9972C5B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15CB31D17393C25902373237 /* ParserTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		31EF6EC676B40D23C1329CA7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E7DC5448DECA072B2489E435 /* LotusPlayer */;
+			targetProxy = 3C20A2245BCC2955FD09F502;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		8D4C3715DD93711DE2A4D9C6 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C9332453EF9A5F15BC794A8A /* zh-Hans */,
+				0F5541F54EBAD221DCB467B5 /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		EFD66CD698824628AADB8515 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B7C06F288D4FFA18F4B33F82 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		13FABCC6F10F82CF762C2CD0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.lotusplayer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B13CCC6C803FD474BC88393E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.lotusplayer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7FDD4CF8B9BF07A85CA74680 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1";
+				GENERATE_INFOPLIST_FILE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.lotusplayer.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LotusPlayer.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LotusPlayer";
+			};
+			name = Debug;
+		};
+		EEE6F4745A675690324B83B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.lotusplayer.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LotusPlayer.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LotusPlayer";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A6987E111BAEC5540CE64EEA /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EFD66CD698824628AADB8515 /* Debug */,
+				B7C06F288D4FFA18F4B33F82 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		365670913A32430B32B9C0D8 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				13FABCC6F10F82CF762C2CD0 /* Debug */,
+				B13CCC6C803FD474BC88393E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A6F85A88E26DE355E786B560 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7FDD4CF8B9BF07A85CA74680 /* Debug */,
+				EEE6F4745A675690324B83B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 65F3803D02C39C01C1FCC4FF /* Project object */;
+}

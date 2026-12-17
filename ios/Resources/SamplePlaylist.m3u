@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="DEMO-1" group-title="示例分组",示例 HLS 点播
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-name="DEMO-2" group-title="示例分组",示例 MP4 点播
+https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
